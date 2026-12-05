@@ -28,6 +28,7 @@ Thumbs.db
 
 # Demo recordings
 *.mp4
+!frontend/public/voxu-intro.mp4
 *.webm
 *.mkv
 recordings/
