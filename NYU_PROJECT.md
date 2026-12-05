@@ -8,7 +8,7 @@
 |---|---|
 | **Status** | Design complete, MVP in progress |
 | **Base project** | Fork of [vanshm2703/Simulacra](https://github.com/vanshm2703/Simulacra) (YHack 2026 economic policy simulator) |
-| **Repository** | [Akshay-Yadav2/Simulacra-NYU](https://github.com/Akshay-Yadav2/Simulacra-NYU) |
+| **Repository** | [codeAkshay21/VoxU](https://github.com/codeAkshay21/VoxU) |
 | **Primary SDG** | SDG 4: Quality Education (targets 4.3, 4.5) |
 | **Mechanism SDG** | SDG 16: Peace, Justice & Strong Institutions (targets 16.6, 16.7) |
 | **Supporting SDGs** | SDG 10: Reduced Inequalities · SDG 3: Good Health & Well-being · SDG 11: Sustainable Cities & Communities |
@@ -957,11 +957,11 @@ See §17: face validity ≥ 3.5/5, backtesting hit rate ≥ 70%, stability ≥ 8
 ### Steps
 
 ```bash
-git clone https://github.com/Akshay-Yadav2/Simulacra-NYU.git
+git clone https://github.com/codeAkshay21/VoxU.git
 ```
 
 ```bash
-cd Simulacra-NYU/backend && cp ../.env.example .env && uv sync
+cd VoxU/backend && cp ../.env.example .env && uv sync
 ```
 
 ```bash
