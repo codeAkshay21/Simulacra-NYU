@@ -1,5 +1,7 @@
 # VoxU — Voice of NYU
 
+![VoxU intro: a roaring bobcat in a gold VOXU / NYU frame](docs/images/intro.jpg)
+
 ### Test a campus decision on a simulated student body before real students live with it.
 
 **Live app:** https://voxu-nyu.vercel.app · **API:** https://voxu-nyu-api.vercel.app/docs
@@ -13,6 +15,22 @@ saying, and suggested mitigations.
 
 It is a foresight and consultation aid, not a prediction. All students are fictional and
 all impact values are illustrative.
+
+## Screenshots
+
+**A semester in progress** — students move around the Tandon map, talk about the decision
+and rally on the Commons, while the campus pulse tracks how they feel.
+
+![The simulator mid-semester on the Tandon campus](docs/images/semester.png)
+
+**The decision brief** — who is hit hardest, what students are saying, and suggested
+mitigations.
+
+![The end-of-semester decision brief with the equity breakdown](docs/images/brief.png)
+
+**Other campuses** — the same decision played out at NYU Abu Dhabi.
+
+![The simulator on the Abu Dhabi campus](docs/images/abu-dhabi.png)
 
 ## Using it
 
@@ -105,16 +123,14 @@ See `.env.example`.
 | GET | `/campus/maps/{campus_id}` | the campus map |
 | POST | `/campus/runs` | a simulated semester (`campus_id`, decision, `count`, `weeks`, `seed`) |
 
-## Intro and sound
+## Intro
 
-The app opens with a VoxU title card: an original cartoon bobcat (not NYU's official mascot
-artwork) in a gold ring, roaring twice before a short fanfare. The sound is synthesised in
-the browser with Web Audio (`frontend/src/lib/introSound.ts`). It shows once per browser
-session; **▶ Intro** in the header replays it.
-
-To use your own sound instead, add an MP3 **you have the rights to** at
-`frontend/public/intro-sound.mp3`. Keep it to about 6 seconds; the intro stops it when it
-ends.
+The app opens with a 10-second VoxU intro video (`frontend/public/voxu-intro.mp4`): a
+bobcat roaring inside a gold VOXU / NYU frame. Browsers only allow sound after a click, so
+it starts on a poster frame with **▶ Enter VoxU** (or **Skip intro**); **Skip ▸** or
+Escape ends it early. It shows once per browser session, and **▶ Intro** in the header
+replays it. To change it, replace the MP4 (and `voxu-intro-poster.jpg`) in
+`frontend/public/`. The component is `frontend/src/components/campus/VoxuIntro.tsx`.
 
 ## Deployment (Vercel)
 
@@ -146,9 +162,11 @@ backend/
   tests/
 frontend/src/
   app/campus/page.tsx      the simulator UI (/ redirects here)
-  components/campus/       CampusMap, CampusPanels, VoxuIntro, Bobcat
-  lib/                     campusApi.ts (API client), introSound.ts
+  components/campus/       CampusMap, CampusPanels, VoxuIntro
+  lib/campusApi.ts         API client
   types/campus.ts          types mirroring the backend models
+frontend/public/          intro video and poster
+docs/images/               README screenshots
 NYU_PROJECT.md             full product design
 ```
 
