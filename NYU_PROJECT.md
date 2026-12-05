@@ -1,8 +1,8 @@
-# Simulacra NYU
+# VoxU — Voice of NYU
 
 ### Test a campus decision on a simulated student body before real students live with it.
 
-> **Simulacra NYU** is a decision-foresight platform for New York University. Staff, administrators and student government describe a proposed decision (a tuition change, a housing rule, a new attendance policy, a cut to counselling hours). The platform runs it through a simulated, diverse NYU student community of AI agents and shows **who is affected, how strongly, how the reaction spreads, and what it does to affordability, wellbeing, belonging and retention**, before the decision is final.
+> **VoxU (Voice of NYU)** is a decision-foresight platform for New York University. Staff, administrators and student government describe a proposed decision (a tuition change, a housing rule, a new attendance policy, a cut to counselling hours). The platform runs it through a simulated, diverse NYU student community of AI agents and shows **who is affected, how strongly, how the reaction spreads, and what it does to affordability, wellbeing, belonging and retention**, before the decision is final.
 
 | | |
 |---|---|
@@ -53,7 +53,7 @@
 
 Universities make hundreds of decisions every year that change students' daily lives: what housing costs, when the dining hall closes, how financial aid is calculated, whether lectures are recorded, how many counsellors are on call, what international students are told about travel and work. These decisions are made by well-intentioned staff with good aggregate data, but they rarely have a way to see **how a decision lands on different kinds of students** until after it takes effect. By then the feedback arrives as complaints, petitions, lower grades, leaves of absence, or students quietly transferring out.
 
-Simulacra NYU closes that gap. It takes the open-source Simulacra engine, which already simulates how a population of AI agents with memory, relationships and opinions reacts to a policy over time, and rebuilds it around an NYU campus:
+VoxU closes that gap. It takes the open-source Simulacra engine, which already simulates how a population of AI agents with memory, relationships and opinions reacts to a policy over time, and rebuilds it around an NYU campus:
 
 - **Agents become NYU students and staff**: international students on F-1 visas, first-generation students, commuters from the outer boroughs, graduate teaching assistants, student athletes, students registered with disability services, transfer students, resident assistants, faculty, and administrators.
 - **The city becomes a campus**: residence halls, Bobst-style library, dining halls, classrooms, the student centre, the wellness centre, the subway.
@@ -100,14 +100,14 @@ NYU is a large, decentralised university with many schools, a campus spread acro
 
 ### 3.1 Primary: SDG 4, Quality Education
 
-| Target | Text (abridged) | How Simulacra NYU contributes |
+| Target | Text (abridged) | How VoxU contributes |
 |---|---|---|
 | **4.3** | Equal access for all to affordable and quality tertiary education | Surfaces affordability shocks (housing, fees, aid rules) before they push students out |
 | **4.5** | Eliminate disparities in education and ensure equal access for the vulnerable | Every report breaks impact down by student group, so disparities are visible by default |
 
 ### 3.2 Mechanism: SDG 16, Peace, Justice & Strong Institutions
 
-| Target | Text (abridged) | How Simulacra NYU contributes |
+| Target | Text (abridged) | How VoxU contributes |
 |---|---|---|
 | **16.7** | Responsive, inclusive, participatory and representative decision-making at all levels | Brings simulated student perspectives into the decision *before* it is final, and gives student government an evidence-based tool |
 | **16.6** | Effective, accountable and transparent institutions | Decision briefs document what was considered, which groups were flagged, and what mitigations were chosen |
@@ -972,7 +972,7 @@ Edit `backend/.env`:
 
 ```env
 MONGODB_URI=mongodb://127.0.0.1:27017
-MONGODB_DB=simulacra_nyu
+MONGODB_DB=voxu
 LLM_BASE_URL=http://127.0.0.1:8080/v1
 LLM_MODEL=<your-model>
 LLM_API_KEY=local

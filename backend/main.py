@@ -15,7 +15,7 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 
-app = FastAPI(title="Simulacra NYU", version="0.2.0")
+app = FastAPI(title="VoxU - Voice of NYU", version="0.2.0")
 
 _raw_origins = os.environ.get("ALLOWED_ORIGINS", "http://localhost:3000")
 app.add_middleware(

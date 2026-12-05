@@ -1,7 +1,7 @@
 [project]
-name = "backend"
+name = "voxu-api"
 version = "0.1.0"
-description = "Simulacra NYU: campus decision simulator API"
+description = "VoxU - Voice of NYU: campus decision simulator API"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [

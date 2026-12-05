@@ -1,4 +1,4 @@
-# Simulacra NYU — Frontend
+# VoxU — Frontend
 
 Next.js 16 (App Router, React 19, React Compiler) + Tailwind CSS v4, linted with Biome.
 

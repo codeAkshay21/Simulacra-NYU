@@ -1,10 +1,10 @@
-# Simulacra NYU
+# VoxU — Voice of NYU
 
 ### Test a campus decision on a simulated student body before real students live with it.
 
 Staff, administrators and student government describe a proposed change to a campus
 facility or policy (housing rates, dining hours, library access, lab fees, attendance
-rules...). Simulacra NYU plays it out over a 12-week semester on a map of the campus:
+rules...). VoxU plays it out over a 12-week semester on a map of the campus:
 fictional students hear about it, talk about it, change their routines, seek help, rally
 and recover. At the end you get an equity breakdown showing which student groups are hit
 hardest, what students are saying, and suggested mitigations.

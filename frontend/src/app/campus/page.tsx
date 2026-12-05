@@ -172,12 +172,12 @@ export default function CampusPage() {
         style={{ background: VIOLET }}
       >
         <div className="flex items-center gap-3">
-          <div className="grid h-9 w-12 place-items-center bg-white font-sans text-lg font-black tracking-tight text-[#57068c]">
-            NYU
+          <div className="grid h-9 place-items-center bg-white px-2 font-sans text-lg font-black tracking-tight text-[#57068c]">
+            VoxU
           </div>
           <div>
             <div className="font-pixel text-[11px] tracking-widest">
-              SIMULACRA · {(campus?.name ?? "NYU").toUpperCase()}
+              VOXU · VOICE OF NYU{campus ? ` · ${campus.name.toUpperCase()}` : ""}
             </div>
             <div className="text-[11px] text-[#e3d1f2]">
               {campus?.tagline ??

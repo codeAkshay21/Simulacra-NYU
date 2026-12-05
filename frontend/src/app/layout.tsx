@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Simulacra NYU - Campus Decision Simulator",
+  title: "VoxU - Voice of NYU",
   description:
     "Try a campus decision on a simulated NYU student body before real students live with it.",
 };

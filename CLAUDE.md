@@ -1,4 +1,4 @@
-# Simulacra NYU — Agent Instructions
+# VoxU (Voice of NYU) — Agent Instructions
 
 Campus decision simulator: staff pick an NYU campus and a decision, and fictional students
 react over a simulated semester on a campus map.

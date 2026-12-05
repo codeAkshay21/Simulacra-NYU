@@ -1,4 +1,4 @@
-# Simulacra NYU — Backend
+# VoxU — Backend
 
 FastAPI service that runs campus decision simulations. No database or LLM required.
 
