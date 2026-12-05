@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CampusMap } from "@/components/campus/CampusMap";
+import { VoxuIntro } from "@/components/campus/VoxuIntro";
 import {
   BriefView,
   EventFeed,
@@ -54,6 +55,15 @@ export default function CampusPage() {
   const [tick, setTick] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [briefOpen, setBriefOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem("voxu-intro-seen")) setShowIntro(false);
+    } catch {
+      // storage unavailable: show the intro
+    }
+  }, []);
 
   useEffect(() => {
     campusApi
@@ -167,6 +177,7 @@ export default function CampusPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f3eef8] text-[#2a0845]">
+      {showIntro && <VoxuIntro onDone={() => setShowIntro(false)} />}
       <header
         className="flex items-center justify-between gap-4 px-5 py-3 text-white shadow-[0_3px_0_#2a0845]"
         style={{ background: VIOLET }}
@@ -185,6 +196,15 @@ export default function CampusPage() {
             </div>
           </div>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setShowIntro(true)}
+          className="rounded border border-white/30 px-2 py-1 text-[11px] text-white/85 hover:bg-white/10"
+          title="Replay the VoxU intro"
+        >
+          ▶ Intro
+        </button>
         <nav
           className="flex flex-wrap items-center gap-1 rounded bg-white/10 p-1 text-[11px]"
           aria-label="Choose a campus"
@@ -207,6 +227,7 @@ export default function CampusPage() {
             </button>
           ))}
         </nav>
+        </div>
       </header>
 
       <main className="grid flex-1 grid-cols-1 gap-4 p-4 xl:grid-cols-[320px_minmax(0,1fr)_330px]">
