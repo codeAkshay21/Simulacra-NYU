@@ -43,3 +43,5 @@ node_modules/
 
 # Local AI-tool settings
 .claude/
+.vercel
+.env.local
