@@ -4,7 +4,8 @@
     "name": "Washington Square",
     "population_model": "nyu_undergrad",
     "calibration": "illustrative",
-    "population_note": "Fictional student profiles with illustrative sampling weights. NYU enrollment and student records were not used."
+    "population_note": "Fictional student profiles with illustrative sampling weights. NYU enrollment and student records were not used.",
+    "tagline": "Greenwich Village, Manhattan \u00b7 CAS, Stern, Tisch, Steinhardt, Gallatin, Silver"
   },
   "profiles": [
     {
@@ -92,5 +93,13 @@
       "housing": "nyu_residence",
       "student_athlete": true
     }
+  ],
+  "schools": [
+    "CAS",
+    "Gallatin",
+    "Silver",
+    "Steinhardt",
+    "Stern",
+    "Tisch"
   ]
 }

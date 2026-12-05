@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SIMULACRA - Economic Policy Simulator",
+  title: "Simulacra NYU - Campus Decision Simulator",
   description:
-    "Watch 20 AI agents react to your economic policies in a simulated city.",
+    "Try a campus decision on a simulated NYU student body before real students live with it.",
 };
 
 export default function RootLayout({

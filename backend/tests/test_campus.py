@@ -14,13 +14,16 @@ def test_preset_catalog():
         scenarios = client.get("/presets/scenarios")
 
     assert campuses.status_code == 200
-    assert campuses.json()[0]["id"] == "nyu_wsq"
-    assert campuses.json()[0]["calibration"] == "illustrative"
+    assert {c["id"] for c in campuses.json()} == {"nyu_tandon", "nyu_wsq", "nyu_abu_dhabi", "nyu_shanghai"}
+    assert all(c["calibration"] == "illustrative" for c in campuses.json())
     assert scenarios.status_code == 200
     assert {scenario["id"] for scenario in scenarios.json()} == {
         "housing-rate-increase",
         "earlier-dining-close",
         "in-person-lectures",
+        "library-overnight-close",
+        "lab-fee",
+        "commuter-lounge",
     }
     assert all(scenario["illustrative"] for scenario in scenarios.json())
 

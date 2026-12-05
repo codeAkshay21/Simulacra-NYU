@@ -26,7 +26,9 @@ class EquityGroup(StrEnum):
 
 
 IndicatorScore = Annotated[float, Field(ge=0, le=1)]
-School = Literal["CAS", "Gallatin", "Silver", "Steinhardt", "Stern", "Tisch"]
+School = Literal[
+    "CAS", "Gallatin", "Silver", "Steinhardt", "Stern", "Tandon", "Tisch", "NYU Abu Dhabi", "NYU Shanghai"
+]
 UndergradYear = Literal["first_year", "sophomore", "junior", "senior"]
 StudentRole = Literal[
     "undergrad_domestic",
@@ -102,6 +104,7 @@ class CampusPreset(BaseModel):
     population_model: str
     calibration: Literal["illustrative"]
     population_note: str
+    tagline: str = ""
 
 
 class PopulationPreview(BaseModel):
@@ -118,6 +121,7 @@ class ScenarioPreset(BaseModel):
     objective: str
     groups: tuple[EquityGroup, ...]
     indicators: tuple[CampusIndicator, ...]
+    facility_id: str | None = None
     illustrative: Literal[True] = True
 
 

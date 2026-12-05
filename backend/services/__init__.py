@@ -1,1 +1,1 @@
-"""Service helpers for ingestion and source storage."""
+"""Campus simulation services."""

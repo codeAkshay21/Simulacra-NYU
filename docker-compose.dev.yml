@@ -6,10 +6,7 @@ services:
     volumes:
       - ./backend:/app
       - /app/.venv
-    env_file:
-      - .env.local
     environment:
-      - SWARM=true
       - ALLOWED_ORIGINS=http://localhost:3000
 
   frontend:
