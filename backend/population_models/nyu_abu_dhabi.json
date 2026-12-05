@@ -1,0 +1,93 @@
+{
+  "campus": {
+    "id": "nyu_abu_dhabi",
+    "name": "Abu Dhabi",
+    "population_model": "nyu_abu_dhabi",
+    "calibration": "illustrative",
+    "population_note": "Fictional NYU Abu Dhabi student profiles with illustrative sampling weights: mostly international and living on campus, with a small group commuting from family homes. NYU student records were not used.",
+    "tagline": "Saadiyat Island, Abu Dhabi \u00b7 residential liberal-arts campus"
+  },
+  "schools": [
+    "NYU Abu Dhabi"
+  ],
+  "profiles": [
+    {
+      "weight": 30,
+      "role": "undergrad_international",
+      "income_band": "middle",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "international": true
+    },
+    {
+      "weight": 14,
+      "role": "undergrad_international",
+      "income_band": "low",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "international": true,
+      "first_gen": true
+    },
+    {
+      "weight": 10,
+      "role": "undergrad_international",
+      "income_band": "high",
+      "aid_status": "none",
+      "housing": "nyu_residence",
+      "international": true
+    },
+    {
+      "weight": 10,
+      "role": "undergrad_domestic",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "nyu_residence"
+    },
+    {
+      "weight": 6,
+      "role": "commuter",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "family_home",
+      "commuter": true
+    },
+    {
+      "weight": 8,
+      "role": "working_student",
+      "income_band": "low",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "international": true,
+      "first_gen": true,
+      "works_hours_per_week": 15
+    },
+    {
+      "weight": 5,
+      "role": "disability_registered",
+      "income_band": "middle",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "international": true,
+      "disability_registered": true
+    },
+    {
+      "weight": 5,
+      "role": "student_athlete",
+      "income_band": "middle",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "international": true,
+      "student_athlete": true
+    },
+    {
+      "weight": 3,
+      "role": "student_parent_caregiver",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "family_home",
+      "commuter": true,
+      "caregiver": true,
+      "works_hours_per_week": 10
+    }
+  ]
+}

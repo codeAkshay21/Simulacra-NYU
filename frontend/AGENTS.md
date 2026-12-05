@@ -11,6 +11,5 @@ Before using any unfamiliar Next.js API, read the relevant guide in `node_module
 | Format | `bun format` |
 
 ## Key Conventions
-- Phaser pages must be `"use client"` with `next/dynamic` + `ssr: false`
 - Linter: Biome (`biome.json`) — not ESLint
 - React Compiler is enabled — avoid manual `useMemo`/`useCallback` unless profiling shows a need

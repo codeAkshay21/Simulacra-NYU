@@ -1,0 +1,100 @@
+{
+  "campus": {
+    "id": "nyu_tandon",
+    "name": "Tandon",
+    "population_model": "nyu_tandon",
+    "calibration": "illustrative",
+    "population_note": "Fictional Tandon student profiles with illustrative sampling weights (more commuters and international students than the Washington Square preset). NYU enrollment and student records were not used.",
+    "tagline": "Downtown Brooklyn \u00b7 MetroTech Center"
+  },
+  "schools": [
+    "Tandon"
+  ],
+  "profiles": [
+    {
+      "weight": 22,
+      "role": "undergrad_domestic",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "nyu_residence"
+    },
+    {
+      "weight": 5,
+      "role": "undergrad_domestic",
+      "income_band": "high",
+      "aid_status": "none",
+      "housing": "off_campus_shared"
+    },
+    {
+      "weight": 16,
+      "role": "undergrad_international",
+      "income_band": "middle",
+      "aid_status": "none",
+      "housing": "nyu_residence",
+      "international": true
+    },
+    {
+      "weight": 9,
+      "role": "undergrad_international",
+      "income_band": "low",
+      "aid_status": "merit_only",
+      "housing": "off_campus_shared",
+      "international": true,
+      "first_gen": true
+    },
+    {
+      "weight": 12,
+      "role": "first_gen",
+      "income_band": "low",
+      "aid_status": "full_need",
+      "housing": "nyu_residence",
+      "first_gen": true,
+      "works_hours_per_week": 10
+    },
+    {
+      "weight": 14,
+      "role": "commuter",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "family_home",
+      "commuter": true,
+      "works_hours_per_week": 12
+    },
+    {
+      "weight": 10,
+      "role": "working_student",
+      "income_band": "low",
+      "aid_status": "partial_aid",
+      "housing": "off_campus_shared",
+      "first_gen": true,
+      "commuter": true,
+      "works_hours_per_week": 22
+    },
+    {
+      "weight": 4,
+      "role": "student_parent_caregiver",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "family_home",
+      "commuter": true,
+      "caregiver": true,
+      "works_hours_per_week": 18
+    },
+    {
+      "weight": 5,
+      "role": "disability_registered",
+      "income_band": "middle",
+      "aid_status": "partial_aid",
+      "housing": "nyu_residence",
+      "disability_registered": true
+    },
+    {
+      "weight": 3,
+      "role": "student_athlete",
+      "income_band": "middle",
+      "aid_status": "merit_only",
+      "housing": "nyu_residence",
+      "student_athlete": true
+    }
+  ]
+}

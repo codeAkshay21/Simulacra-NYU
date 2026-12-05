@@ -1,225 +1,165 @@
-# SIMULACRA
+# VoxU — Voice of NYU
 
-### *Learn not just from the past, but also from the future.*
+### Test a campus decision on a simulated student body before real students live with it.
 
-![Simulation](https://i.imgur.com/jkbhQAB.png)
+**Live app:** https://voxu-nyu.vercel.app · **API:** https://voxu-nyu-api.vercel.app/docs
 
-[![YHack 2026](https://img.shields.io/badge/YHack-2026-blueviolet?style=flat-square&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyTDIgN2wxMCA1IDEwLTV6TTIgMTdsOCA0IDQtMi00LTItOCA0em0xMC00bC04IDQgNC0yIDQgMnoiLz48L3N2Zz4=)](https://yhack.org)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-latest-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![LangGraph](https://img.shields.io/badge/LangGraph-multi--agent-FF6B35?style=flat-square)](https://langchain-ai.github.io/langgraph/)
-[![Phaser](https://img.shields.io/badge/Phaser-3-8e44ad?style=flat-square)](https://phaser.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+Staff, administrators and student government describe a proposed change to a campus
+facility or policy (housing rates, dining hours, library access, lab fees, attendance
+rules...). VoxU plays it out over a simulated semester on a map of the campus: fictional
+students hear about it, talk about it, change their routines, seek help, rally and recover.
+At the end you get a brief showing which student groups are hit hardest, what students are
+saying, and suggested mitigations.
 
-> **Economic policy simulation with 25 AI agents in a pixel-art city.**
-> Paste a policy. Watch your city react.
+It is a foresight and consultation aid, not a prediction. All students are fictional and
+all impact values are illustrative.
 
----
+## Using it
 
-## 🗺 What It Does
+1. Click **▶ Enter VoxU** on the intro screen (or **Skip intro**).
+2. Pick a campus in the header.
+3. Choose an example decision, or switch to **Write your own** and describe one. You can
+   name the affected building with **Facility affected**.
+4. Set the number of students (10–50) and a **seed**, then press **▶ Run the semester**.
+5. Step through the weeks on the timeline, then open the brief.
 
-| Step | What happens |
-|------|-------------|
-| **1. Input a policy** | Paste ~500 words of economic policy text — e.g. *"Raise minimum wage to $20/hr"* |
-| **2. 25 agents spawn** | Workers, business owners, politicians, students, retirees, activists, farmers, shopkeepers, and drivers populate the city |
-| **3. 15 simulation rounds** | Each NPC perceives the policy, retrieves memories, reflects, plans, and acts — running across 3 distinct phases |
-| **4. Social influence spreads** | NPCs influence neighbors via proximity-based opinion dynamics (Deffuant bounded confidence, Baumann polarization, Keep/Compromise/Adopt) |
-| **5. Watch it unfold** | Bankruptcy markers persist on the map, money effects float, emotion indicators pop above NPCs, phase flash overlays sweep the screen |
-| **6. Inspect any agent** | Click an NPC or event to see mood, income, political leaning, internal thoughts, and current plan |
-| **7. Analyze results** | Live dashboard tracks price index, unemployment, and social unrest; interactive force-layout social graph shows relationships |
+**What the seed does:** it's the run's "shuffle number". The same seed with the same
+decision always gives the same students and the same semester, so you can share or repeat
+a result. Change the seed to see a different, equally plausible student body.
 
----
+## Campuses
 
-## ⚡ Quick Start
+| Campus | `campus_id` | Map |
+|---|---|---|
+| Tandon | `nyu_tandon` | MetroTech Center, Downtown Brooklyn |
+| Washington Square (incl. Stern) | `nyu_wsq` | Washington Square Park, Greenwich Village |
+| Abu Dhabi | `nyu_abu_dhabi` | Saadiyat Island |
+| Shanghai | `nyu_shanghai` | Qiantan, Pudong |
 
-**Prerequisites:** Python 3.12+ · [uv](https://docs.astral.sh/uv/) · Node.js 22+ · [Bun](https://bun.sh/) · xAI or K2 Think API key
+Maps are stylised game layouts, not surveys. Each campus has its own fictional student mix.
+
+## How it works
+
+No database and no LLM: the engine is deterministic and seeded.
+
+1. **Decision → pressure profile.** Example decisions have hand-set profiles
+   (`backend/services/campus_sim.py`). Free-text decisions are mapped to a building and
+   pressure channels (cost, access, attendance, wellness...) by transparent keyword rules.
+2. **Students.** A seeded roster of 10–50 fictional students is drawn from the campus
+   population model (`backend/population_models/`), each with circumstances such as
+   income, aid, housing, commuting, work hours, disability registration and caregiving.
+3. **Semester (4–16 weeks, default 12).** Each week, awareness spreads first-hand, through
+   conversations and through the student paper. Each student's six indicators (financial
+   stress, academic risk, wellbeing, belonging, trust in admin, intent to leave) move with
+   how hard the decision presses on their circumstances. Stances follow bounded-confidence
+   opinion dynamics, and stressed students act: they rally, seek help, take extra shifts or
+   drop a class.
+4. **Brief.** Indicators roll up into a campus wellbeing index. The equity report flags
+   groups whose change is at least 10 points worse than the campus average (groups with
+   fewer than 3 students are suppressed).
+
+## Running locally
+
+**Prerequisites:** Python 3.12+ with [uv](https://docs.astral.sh/uv/), and [Bun](https://bun.sh/).
 
 ```bash
-# 1. Clone
-git clone <repo-url> && cd yhack
-
-# 2. Backend
-cd backend
-cp .env.example .env     # add your API keys (see below)
-uv sync
-cd ..
-
-# 3. Frontend
-cd frontend && bun install && cd ..
-
-# 4. Run (two terminals)
-cd backend && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000
-cd frontend && bun dev
+./run.sh
 ```
 
-Open **http://localhost:3000**, paste a policy, and hit **Simulate**.
+Or run the two halves yourself:
 
-### Environment variables (`backend/.env`)
-
-```env
-XAI_API_KEY=xai-...
-K2_API_KEY=...
-MODEL_NAME=grok-3-think-v2   # or k2-think-v2
+```bash
+cd backend && uv run uvicorn main:app --reload --port 8000
+cd frontend && bun install && bun dev
 ```
 
----
+Open http://localhost:3000. API docs are at http://localhost:8000/docs.
 
-## 🏗 Architecture
+### Environment variables
 
-```
-  ┌──────────────────────────────────────────────────────────┐
-  │                        USER                              │
-  │              pastes ~500 words of policy                 │
-  └─────────────────────────┬────────────────────────────────┘
-                            │ POST /simulate
-                            ▼
-  ┌──────────────── FastAPI + LangGraph ────────────────────┐
-  │                                                          │
-  │   ┌─────────────┐           ┌──────────────────────┐    │
-  │   │ Parse Policy│           │   Generate 25 NPCs   │    │
-  │   │   (LLM)     │           │  + Relationships     │    │
-  │   └──────┬──────┘           └──────────┬───────────┘    │
-  │          └─────────────┬───────────────┘                │
-  │                        ▼                                │
-  │          ┌─────────────────────────────┐                │
-  │    ┌────▶│      Simulation Round       │────┐           │
-  │    │     │  Perceive → Retrieve        │    │           │
-  │    │     │  Reflect  → Plan → Act      │    │           │
-  │    │     │  per NPC via LLM (async)    │    │           │
-  │    └─────└─────────────────────────────┘    │           │
-  │           loop 15 rounds (3 phases)         │           │
-  └─────────────────────────────────────────────┴───────────┘
-                            │ WebSocket stream
-                            ▼
-  ┌──────────────── Next.js + Phaser 3 ─────────────────────┐
-  │                                                          │
-  │   React ──EventBridge──▶ Phaser canvas (pixel-art)      │
-  │   Dashboard · EventFeed · SocialGraph · NPCModal         │
-  └──────────────────────────────────────────────────────────┘
-```
+See `.env.example`.
 
----
+| Variable | Used by | Default |
+|---|---|---|
+| `ALLOWED_ORIGINS` | backend CORS, comma-separated | `http://localhost:3000` |
+| `NEXT_PUBLIC_API_URL` | frontend, at build time | `http://localhost:8000` |
 
-## 🔬 Research Foundations
+### Checks
 
-Two peer-reviewed models underpin the simulation engine.
+| Task | Command |
+|---|---|
+| Backend tests | `cd backend && uv run pytest` |
+| Backend types | `cd backend && uv run basedpyright main.py routers services models` |
+| Frontend lint (Biome) | `cd frontend && bun lint` |
+| Frontend format | `cd frontend && bun format` |
+| Frontend build | `cd frontend && bun run build` |
 
-### Generative Agents (Park et al., 2023)
+## API
 
-> Park, J. S. et al. *Generative Agents: Interactive Simulacra of Human Behavior.*
-> UIST 2023 — [arXiv:2304.03442](https://arxiv.org/abs/2304.03442)
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/health` | status |
+| GET | `/presets/campuses` | the campuses |
+| GET | `/presets/scenarios?campus_id=` | example decisions for a campus |
+| GET | `/presets/campuses/{campus_id}/population` | a campus's population model |
+| GET | `/campus/maps/{campus_id}` | the campus map |
+| POST | `/campus/runs` | a simulated semester (`campus_id`, decision, `count`, `weeks`, `seed`) |
 
-Each NPC runs a full cognitive loop adapted from this landmark paper:
+## Intro and sound
 
-- **Memory stream** — append-only log of observations, reflections, and plans, scored by importance heuristics
-- **Retrieval** — top-K memories scored by `recency × importance × relevance` (Jaccard keyword similarity)
-- **Reflection** — when recent importance sum exceeds threshold (25), NPC synthesizes higher-level insights stored back into memory
-- **Planning** — single-sentence plans revised each round based on new observations
+The app opens with a VoxU title card: an original cartoon bobcat (not NYU's official mascot
+artwork) in a gold ring, roaring twice before a short fanfare. The sound is synthesised in
+the browser with Web Audio (`frontend/src/lib/introSound.ts`). It shows once per browser
+session; **▶ Intro** in the header replays it.
 
-### Opinion Dynamics (Peralta et al., 2022)
+To use your own sound instead, add an MP3 **you have the rights to** at
+`frontend/public/intro-sound.mp3`. Keep it to about 6 seconds; the intro stops it when it
+ends.
 
-> Peralta, A. F., Kertesz, J., and Iniguez, G.
-> *Opinion dynamics in social networks: From models to data.*
-> [arXiv:2201.01322](https://arxiv.org/abs/2201.01322)
+## Deployment (Vercel)
 
-NPC social influence uses three mechanisms from the literature:
+Two Vercel projects are connected to this repo:
 
-- **Deffuant Bounded Confidence** — opinions converge only when close enough (`|x_i − x_j| < ε`), modelling echo chambers naturally
-- **Baumann Controversy Amplification** — high-controversy policies push opinions toward extremes via `drift = 0.02 · tanh(α · x)`
-- **Keep / Compromise / Adopt** — behavioral classification by relationship strength: strangers keep their views, friends compromise, family adopts the speaker's opinion outright
+| Project | Root Directory | URL |
+|---|---|---|
+| `voxu-nyu` (Next.js) | `frontend` | https://voxu-nyu.vercel.app |
+| `voxu-nyu-api` (FastAPI) | `backend` | https://voxu-nyu-api.vercel.app |
 
----
+Pushes deploy automatically: `main` goes to production, other branches get preview
+deployments. To deploy the frontend by hand, run `vercel deploy --prod --yes` from the
+**repo root**.
 
-## 🛠 Tech Stack
+Production environment variables:
+`NEXT_PUBLIC_API_URL=https://voxu-nyu-api.vercel.app` on `voxu-nyu`, and
+`ALLOWED_ORIGINS=https://voxu-nyu.vercel.app,http://localhost:3000` on `voxu-nyu-api`.
 
-| Layer | Technology |
-|-------|-----------|
-| **Frontend** | Next.js 16, Phaser 3 (canvas), Tailwind CSS v4, Bun, Biome |
-| **Backend** | FastAPI, LangGraph, langchain-openai, uv (Python 3.12) |
-| **LLMs** | xAI Grok 3 Think / K2 Think V2 (configurable via `MODEL_NAME`) |
-| **Maps** | Citypack tileset, procedural city generator |
-| **Communication** | WebSocket real-time event streaming |
-
----
-
-## 🗂 Project Structure
+## Project structure
 
 ```
-yhack/
-├── frontend/                   # Next.js 16 + Phaser 3
-│   ├── src/app/                # Pages and layouts
-│   ├── src/components/         # GameCanvas, PolicyInput, EventFeed, Dashboard,
-│   │                           # NPCProfileModal, SocialGraph, EconomicReportModal
-│   ├── src/game/
-│   │   ├── bridge/             # EventBridge (React ↔ Phaser)
-│   │   ├── effects/            # ClosureEffect, PriceSpikeEffect, ProtestEffect,
-│   │   │                       # EconomicEffects (bankruptcy, money, phase flash)
-│   │   ├── entities/           # NPC, Car, WorldChatBubble
-│   │   ├── map/                # CityGenerator, CitypackRegistry, CarRegistry
-│   │   ├── scenes/             # BootScene, WorldScene
-│   │   └── systems/            # MovementSystem, NPCManager, OccupancyGrid, Pathfinder
-│   ├── src/hooks/              # useSimulation (WebSocket hook)
-│   ├── src/lib/                # adapter, metricsEngine, replayStore
-│   ├── src/services/           # wsClient (WebSocket + REST)
-│   └── src/types/              # Frontend + backend type definitions
-│
-└── backend/                    # FastAPI + LangGraph
-    ├── main.py                 # App entry point
-    ├── config.py               # Grid dims, settings
-    ├── models/                 # Pydantic schemas, LangGraph state
-    ├── graph/                  # LLM nodes, prompts, memory, orchestrator
-    ├── routers/                # HTTP + WebSocket endpoints
-    └── tests/                  # pytest
+backend/
+  main.py                  FastAPI app
+  routers/                 scenarios.py (/presets), campus.py (/campus)
+  models/                  campus.py, campus_run.py
+  services/                campus_sim.py (engine), campus_map.py (maps), equity.py,
+                           population.py, names.py
+  population_models/       one JSON per campus
+  tests/
+frontend/src/
+  app/campus/page.tsx      the simulator UI (/ redirects here)
+  components/campus/       CampusMap, CampusPanels, VoxuIntro, Bobcat
+  lib/                     campusApi.ts (API client), introSound.ts
+  types/campus.ts          types mirroring the backend models
+NYU_PROJECT.md             full product design
 ```
 
----
+### Adding a campus
 
-## 🔄 How It Works
+Add a map to `backend/services/campus_map.py` that fills every facility role (residence,
+lectures, library, labs, commons, dining, services, events, studios, transit, offcampus)
+exactly once, and a matching `backend/population_models/<campus_id>.json`.
 
-```
-  POLICY TEXT IN
-       │
-       ▼
-  ┌──────────┐    ┌────────────────────────────────────────────┐
-  │  PARSE   │───▶│ controversy level · affected sectors ·     │
-  │  POLICY  │    │ predicted outcomes · summary               │
-  └──────────┘    └────────────────────────────────────────────┘
-       │
-       ▼
-  ┌──────────┐    ┌────────────────────────────────────────────┐
-  │ GENERATE │───▶│ 25 NPCs with jobs, incomes, political       │
-  │   NPCs   │    │ leanings, moods, and social relationships   │
-  └──────────┘    └────────────────────────────────────────────┘
-       │
-       ▼
-  ┌────────────────────────────────────────────────────────────┐
-  │  PHASE 1: Immediate Shock  (rounds 1–5)                    │
-  │  PHASE 2: Adaptation       (rounds 6–10)                   │
-  │  PHASE 3: New Equilibrium  (rounds 11–15)                  │
-  │                                                            │
-  │  Each round, every NPC:                                    │
-  │    1. Perceives policy + environment                       │
-  │    2. Retrieves relevant memories                          │
-  │    3. Reflects if importance threshold crossed             │
-  │    4. Updates plan                                         │
-  │    5. Acts  →  chat · protest · move · adjust prices       │
-  │    6. Influences nearby neighbors (opinion dynamics)       │
-  └────────────────────────────────────────────────────────────┘
-       │
-       ▼
-  PIXEL-ART CITY  ·  LIVE DASHBOARD  ·  SOCIAL GRAPH OUT
-```
+## Credits
 
----
-
-
-https://github.com/user-attachments/assets/dfa65f3e-d606-4d78-86a2-33ab0ea2ded7
-
-
-
-
-
-
-
-*Built at MongoDB Hackathon 2026.*
+Forked from [vanshm2703/Simulacra](https://github.com/vanshm2703/Simulacra), an economic
+policy simulator built at YHack 2026. Opinion dynamics follow Deffuant bounded confidence
+(Peralta et al., 2022). Not affiliated with or endorsed by NYU.
