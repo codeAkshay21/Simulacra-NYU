@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import K2_API_KEY, K2_BASE_URL, K2_MODEL, SWARM
 from routers.city import router as city_router
 from routers.extract import router as extract_router
+from routers.scenarios import router as scenarios_router
 from routers.simulate import router, sio
 
 # ── Logging ──────────────────────────────────────────────────────────
@@ -39,6 +40,7 @@ app.add_middleware(
 app.include_router(router)
 app.include_router(extract_router)
 app.include_router(city_router)
+app.include_router(scenarios_router)
 
 # Mount Socket.IO as ASGI sub-application
 sio_asgi = socketio.ASGIApp(sio, other_asgi_app=app)

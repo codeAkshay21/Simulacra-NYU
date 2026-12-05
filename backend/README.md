@@ -28,6 +28,22 @@ Provider model mappings are fixed in `config.py`:
 
 ## API Endpoints
 
+### Campus presets
+
+The campus routes run without MongoDB or an LLM. Start the backend and try:
+
+```sh
+curl http://localhost:8000/presets/campuses
+curl http://localhost:8000/presets/scenarios
+curl 'http://localhost:8000/presets/campuses/nyu_wsq/population?seed=42&count=25'
+```
+
+The Washington Square preview returns 10–50 fictional undergraduates and counts
+for overlapping equity groups. Its sampling weights are illustrative and every
+indicator starts at a neutral baseline. Reusing the seed and count reproduces the
+same roster. The presets and roster preview are ready to use, and campus semester
+runs still need to be connected to the simulation engine.
+
 ### `POST /simulate`
 
 Start a new simulation.
